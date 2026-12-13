@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101923">
+<title>Warehouse Simulator 3D</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{--bg:#101923;--panel:#172432;--line:#304355;--text:#edf5fb;--muted:#9eb0c0;--lime:#b9f36b;--orange:#ffb45c}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+#topbar{position:fixed;top:env(safe-area-inset-top,8px);left:10px;right:10px;display:flex;gap:8px;align-items:center;justify-content:space-between;pointer-events:none}
+.pill,.panel{background:#101923df;border:1px solid #41576a;border-radius:13px;backdrop-filter:blur(10px);box-shadow:0 8px 30px #0005}
+.pill{padding:9px 12px;font-size:12px;font-weight:800;pointer-events:auto}.pill b{color:var(--lime)}
+#objective{position:fixed;top:60px;left:10px;max-width:min(310px,70vw);padding:11px 13px;font-size:12px;line-height:1.45}
+#objective strong{color:var(--lime);display:block;font-size:13px;margin-bottom:3px}
+#rightInfo{position:fixed;right:10px;top:60px;padding:10px 12px;font-size:11px;line-height:1.7;text-align:right}
+#controls{position:fixed;inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;height:168px;pointer-events:none}
+#stick{position:absolute;left:22px;bottom:10px;width:132px;height:132px;border-radius:50%;background:#d9e8f01a;border:2px solid #d9e8f05c;pointer-events:auto;touch-action:none}
+#knob{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#d9e8f0a8;border:2px solid #fff;box-shadow:0 3px 12px #0007}
+#actions{position:absolute;right:14px;bottom:4px;display:grid;grid-template-columns:repeat(2,76px);gap:9px;pointer-events:auto}
+.action{height:62px;border:1px solid #70889b;background:#172432eF;color:white;border-radius:15px;font-size:11px;font-weight:900;touch-action:manipulation}
+.action.primary{background:var(--lime);color:#15200c;border-color:var(--lime)}
+#hint{position:fixed;left:50%;bottom:185px;transform:translateX(-50%);background:#101923dd;border:1px solid #41576a;border-radius:20px;padding:8px 13px;font-size:11px;white-space:nowrap;color:#dbe8f2}
+#menu{position:fixed;inset:0;background:#07111bd9;display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
+#menuCard{width:min(440px,100%);padding:25px;background:#172432;border:1px solid #3b5367;border-radius:22px}
+h1{font-size:29px;line-height:1.02;margin:0 0 8px}h1 span{color:var(--lime)}#menu p{color:var(--muted);font-size:13px;line-height:1.55}
+.menuBtn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--lime);font-weight:900;font-size:15px;margin-top:10px}
+#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);background:#101923f2;border:1px solid var(--lime);border-radius:14px;padding:14px 18px;font-weight:800;display:none;z-index:8;text-align:center}
+#taskPanel{position:fixed;left:10px;bottom:190px;width:190px;padding:10px 12px;font-size:11px;display:none}
+#taskPanel b{color:var(--lime)}
+@media(min-width:800px){#stick{left:34px}#actions{right:30px}#objective{top:72px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="topbar">
+ <div class="pill">🏭 <b>WAREHOUSE</b> SIM 3D</div>
+ <div class="pill">CASH <b id="cash">₹5,000</b></div>
+ <div class="pill">DAY <b id="day">01</b></div>
+</div>
+<div id="objective" class="panel"><strong id="missionTitle">SHIFT TASK</strong><span id="missionText">Pick up the marked pallet and deliver it to the dispatch zone.</span></div>
+<div id="rightInfo" class="panel">LOAD <b id="loadState">EMPTY</b><br>FORKLIFT <b id="speed">0 km/h</b><br>STOCK <b id="stock">12 pallets</b></div>
+<div id="taskPanel" class="panel">TASK PROGRESS<br><b id="progress">0 / 1 complete</b></div>
+<div id="hint">Use the joystick to drive · tap buttons to operate</div>
+<div id="controls">
+ <div id="stick"><div id="knob"></div></div>
+ <div id="actions">
+  <button class="action" id="lift">⬆ LIFT</button>
+  <button class="action primary" id="interact">PICK / DROP</button>
+  <button class="action" id="brake">BRAKE</button>
+  <button class="action" id="camera">CAMERA</button>
+ </div>
+</div>
+<div id="toast"></div>
+<div id="menu"><div id="menuCard">
+ <h1>WAREHOUSE<br><span>SIMULATOR 3D</span></h1>
+ <p>Run your own distribution centre. Drive the forklift, collect incoming stock, move pallets to dispatch and earn money for every completed delivery.</p>
+ <p><b>Touch controls:</b> left joystick to steer and drive. Lift, pick/drop and camera buttons on the right.</p>
+ <button class="menuBtn" id="start">START SHIFT</button>
+ <p style="font-size:10px;margin-bottom:0">Progress saves automatically on this device.</p>
+ </div></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module" src="./src/game.js"></script>
+</body></html>

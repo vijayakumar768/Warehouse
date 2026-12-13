@@ -1,0 +1,9 @@
+{
+  "name": "Warehouse Simulator 3D",
+  "short_name": "Warehouse 3D",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#101923",
+  "theme_color": "#101923",
+  "orientation": "landscape"
+}
